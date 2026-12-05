@@ -25,7 +25,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap" rel="stylesheet">
 
     <script>
         /* Motion is opt-in: only when the visitor has not asked for reduced motion. */
@@ -38,6 +38,10 @@
             --red: #F21905;    /* mark */
             --muted: rgba(19, 1, 70, .64);
             --rule: rgba(19, 1, 70, .13);
+            --display: Oxanium, Archivo, system-ui, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            /* Stripes lean the same way as the two halves of the mark. */
+            --hazard: repeating-linear-gradient(116deg, var(--red) 0 6px, transparent 6px 12px);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,25 +65,32 @@
         .logo { display: inline-flex; align-items: center; gap: 8px; }
         .logo svg { height: 30px; width: auto; display: block; }
         .logo img { height: 23px; width: auto; display: block; }
-        .site-nav { display: flex; gap: 32px; font-size: 15px; font-weight: 500; }
+        .site-nav { display: flex; gap: 32px; font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
         .site-nav a { color: var(--muted); transition: color .15s ease; }
         .site-nav a:hover { color: var(--navy); }
 
         /* Page title */
         .page-head { padding: clamp(48px, 9vw, 104px) 0 clamp(48px, 8vw, 88px); }
-        .label { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-        h1, h2 { font-stretch: 118%; font-weight: 600; letter-spacing: -.025em; }
+        .label { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+        .page-head > .label::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; background: var(--red); }
+        h1, h2, .legal h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.012em; }
         h1 { font-size: clamp(2rem, 4.8vw, 3.6rem); line-height: 1.05; max-width: 18ch; margin-top: 24px; }
         .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 48ch; margin-top: 24px; }
-        .updated { font-size: 14px; color: var(--muted); margin-top: 16px; }
+        .updated { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 22px; }
+        .page-head { position: relative; }
+        .page-head .hud-bar { position: absolute; top: clamp(48px, 9vw, 104px); right: 0; }
 
         /* Sections */
-        .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 56px 0 72px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+        main { counter-reset: sec; }
+        .row { position: relative; counter-increment: sec; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 56px 0 72px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+        /* Section number with a red square, and a section code at the far end of the rule. */
+        .row > .label::before { content: counter(sec, decimal-leading-zero); display: block; width: max-content; margin-bottom: 10px; padding-left: 17px; font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--navy); background: linear-gradient(var(--red), var(--red)) no-repeat 0 45% / 9px 9px; }
+        .row::after { content: "SEC." counter(sec, decimal-leading-zero) " / 02"; position: absolute; top: 14px; right: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
         .row > .label a:hover { color: var(--navy); }
 
         .legal { max-width: 68ch; }
         .legal h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.08; margin-bottom: 24px; }
-        .legal h3 { font-size: 1.12rem; font-weight: 600; margin: 36px 0 10px; }
+        .legal h3 { font-size: 1.15rem; letter-spacing: 0; margin: 36px 0 10px; }
         .legal p, .legal li { margin-bottom: 14px; }
         .legal ul { padding-left: 22px; }
         .legal li::marker { color: var(--red); }
@@ -89,7 +100,14 @@
         .legal address a { color: var(--navy); }
 
         /* Footer */
-        .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+        .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+        /* Grid, square and stripes, as on the homepage. */
+        .hud-bar { display: flex; align-items: center; gap: 18px; }
+        .sq { display: block; width: 15px; height: 15px; background: var(--red); }
+        .hz { display: block; width: 128px; height: 22px; background: var(--hazard); }
+        .dots { display: block; width: 112px; height: 48px; background: radial-gradient(circle, var(--navy) 1.8px, transparent 2.4px) 0 0 / 16px 16px space; }
+        .endcap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 28px; }
         .site-footer .left { display: flex; align-items: center; gap: 12px; }
         .site-footer svg { height: 18px; width: auto; display: block; }
         .site-footer a:hover { color: var(--navy); }
@@ -98,6 +116,8 @@
             body { font-size: 16px; }
             .site-nav a:not(:last-child) { display: none; }
             .row { grid-template-columns: 1fr; gap: 20px; padding: 40px 0 52px; }
+            .row::after { top: 12px; }
+            .page-head .hud-bar { display: none; }
         }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         /* ---------- Motion ---------- */
@@ -140,6 +160,7 @@
             .motion .site-nav a:nth-child(3) { animation-delay: .54s; }
 
             .motion .page-head > * { animation: rise .8s cubic-bezier(.2, .8, .2, 1) .25s backwards; }
+            .motion .page-head > .hud-bar { animation-delay: .65s; }
             .motion .page-head > :nth-child(2) { animation-delay: .35s; }
             .motion .page-head > :nth-child(3) { animation-delay: .45s; }
             .motion .page-head > :nth-child(4) { animation-delay: .55s; }
@@ -179,6 +200,7 @@
             <h1>Terms of Service and Privacy Policy</h1>
             <p class="lede">Burdva Limited – Innovative Tech Solutions and IoT Products, including GM1000</p>
             <p class="updated">Last updated: 12 December 2025</p>
+            <div class="hud-bar" aria-hidden="true"><span class="sq"></span><span class="hz"></span></div>
         </section>
 
         <section id="terms" class="row">
@@ -283,6 +305,11 @@
             </div>
         </section>
     </main>
+
+    <div class="endcap" aria-hidden="true">
+        <span class="dots"></span>
+        <div class="hud-bar"><span class="sq"></span><span class="hz"></span></div>
+    </div>
 
     <footer class="site-footer">
         <div class="left">
