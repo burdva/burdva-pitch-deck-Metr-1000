@@ -27,6 +27,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 
+    <script>
+        /* Motion is opt-in: only when the visitor has not asked for reduced motion. */
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+
     <style>
         :root {
             --navy: #130146;   /* wordmark */
@@ -95,15 +100,70 @@
             .row { grid-template-columns: 1fr; gap: 20px; padding: 40px 0 52px; }
         }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        /* ---------- Motion ---------- */
+        body { overflow-x: clip; }
+
+        /* Underlines: red at rest, navy wipes across on hover. */
+        .go, .contact a.display, .contact p a, .legal a {
+            border-bottom-color: transparent;
+            background:
+                linear-gradient(var(--navy), var(--navy)) no-repeat 0 100% / 0 var(--u, 2px),
+                linear-gradient(var(--red), var(--red)) no-repeat 0 100% / 100% var(--u, 2px);
+            background-origin: border-box;
+            transition: background-size .45s cubic-bezier(.2, .7, .2, 1);
+        }
+        .contact a.display { --u: 3px; }
+        .go:hover, .contact a.display:hover, .contact p a:hover, .legal a:hover { border-bottom-color: transparent; background-size: 100% var(--u, 2px), 100% var(--u, 2px); }
+
+        .site-nav a { position: relative; }
+        .site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: var(--navy); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+        .site-nav a:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+        /* The two halves of the mark part along the slant on hover. */
+        .logo svg { overflow: visible; }
+        .logo path { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+        .logo:hover .m1 { transform: translate(20px, -41px); }
+        .logo:hover .m2 { transform: translate(-20px, 41px); }
+
+        /* Reading progress, where the browser supports scroll-driven animation. */
+        .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; z-index: 10; pointer-events: none; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: scroll()) {
+                .motion .progress { animation: grow linear both; animation-timeline: scroll(root block); }
+            }
+            .motion .logo .m1 { animation: m1 .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+            .motion .logo .m2 { animation: m2 .9s cubic-bezier(.2, .8, .2, 1) .08s backwards; }
+            .motion .logo img { animation: slide-in .7s cubic-bezier(.2, .8, .2, 1) .35s backwards; }
+            .motion .site-nav a { animation: drop .6s cubic-bezier(.2, .8, .2, 1) .4s backwards; }
+            .motion .site-nav a:nth-child(2) { animation-delay: .47s; }
+            .motion .site-nav a:nth-child(3) { animation-delay: .54s; }
+
+            .motion .page-head > * { animation: rise .8s cubic-bezier(.2, .8, .2, 1) .25s backwards; }
+            .motion .page-head > :nth-child(2) { animation-delay: .35s; }
+            .motion .page-head > :nth-child(3) { animation-delay: .45s; }
+            .motion .page-head > :nth-child(4) { animation-delay: .55s; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+
+        @keyframes grow { to { transform: scaleX(1); } }
+        @keyframes m1 { from { transform: translate(130px, -265px); opacity: 0; } }
+        @keyframes m2 { from { transform: translate(-130px, 265px); opacity: 0; } }
+        @keyframes slide-in { from { transform: translateX(-10px); opacity: 0; } }
+        @keyframes drop { from { transform: translateY(-8px); opacity: 0; } }
+        @keyframes rise { from { transform: translateY(14px); opacity: 0; } }
     </style>
 </head>
 
 <body>
+<div class="progress" aria-hidden="true"></div>
 <div class="wrap">
 
     <header class="site-header">
         <a href="/" class="logo" aria-label="Burdva Limited, home">
-            <svg viewBox="0 0 530 530" aria-hidden="true"><path fill="#F21905" d="M130 0H395L265 265H0ZM265 265H397A132.5 132.5 0 0 1 397 530H135Z"/></svg>
+            <svg viewBox="0 0 530 530" aria-hidden="true"><path class="m1" fill="#F21905" d="M130 0H395L265 265H0Z"/><path class="m2" fill="#F21905" d="M265 265H397A132.5 132.5 0 0 1 397 530H135Z"/></svg>
             <img src="data:image/png;base64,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" alt="Burdva" width="380" height="76">
         </a>
         <nav class="site-nav" aria-label="Main">
