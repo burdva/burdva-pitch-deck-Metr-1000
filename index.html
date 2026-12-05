@@ -3,14 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Burdva Limited</title>
+    <title>Burdva Limited | Technology company in Lagos, Nigeria</title>
     <meta name="description" content="Burdva Limited is a Nigerian technology company based in Lagos, building technology that makes living in Africa feel effortless. Makers of Resida and GM1000.">
+    <link rel="canonical" href="https://burdva.com/">
     <meta name="theme-color" content="#FFFFFF">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Burdva Limited">
     <meta property="og:title" content="Burdva Limited">
     <meta property="og:description" content="Building technology that makes living in Africa feel effortless.">
+    <meta property="og:url" content="https://burdva.com/">
+    <meta property="og:image" content="https://burdva.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Burdva logo">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,6 +26,67 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://burdva.com/#organization",
+          "name": "Burdva Limited",
+          "legalName": "Burdva Limited",
+          "url": "https://burdva.com/",
+          "logo": "https://burdva.com/favicon.png",
+          "image": "https://burdva.com/og-image.png",
+          "description": "Burdva Limited is a Nigerian technology company based in Lagos, building technology that makes living in Africa feel effortless. Makers of Resida and GM1000.",
+          "slogan": "Building technology that makes living in Africa feel effortless.",
+          "email": "technology@burdva.com",
+          "duns": "321766675",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "RC number",
+            "value": "8805301"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lagos",
+            "addressCountry": "NG"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "technology@burdva.com",
+            "telephone": "+2348074566227",
+            "availableLanguage": "en"
+          },
+          "brand": [
+            {
+              "@type": "Brand",
+              "name": "Resida",
+              "url": "https://www.resida.app"
+            },
+            {
+              "@type": "Brand",
+              "name": "GM1000"
+            }
+          ],
+          "sameAs": [
+            "https://play.google.com/store/apps/dev?id=5159894752396241129"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://burdva.com/#website",
+          "url": "https://burdva.com/",
+          "name": "Burdva Limited",
+          "publisher": {
+            "@id": "https://burdva.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
 
     <style>
         :root {
@@ -55,8 +123,8 @@
 
         /* Hero */
         .hero { padding: clamp(64px, 13vw, 160px) 0 clamp(72px, 12vw, 152px); }
-        .label { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-        h1, h2, .display { font-stretch: 118%; font-weight: 600; letter-spacing: -.025em; }
+        .label { font-size: 12.5px; font-weight: 600; font-stretch: 100%; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+        h1, h2, h3, .display { font-stretch: 118%; font-weight: 600; letter-spacing: -.025em; }
         h1 { font-size: clamp(2.3rem, 6.4vw, 5.1rem); line-height: 1.03; max-width: 16ch; margin-top: 28px; }
         h1 em { font-style: normal; color: var(--red); }
         .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 42ch; margin-top: 32px; }
@@ -67,7 +135,7 @@
         .product { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--rule); }
         .product:first-child { padding-top: 0; border-top: 0; }
         .product:last-child { padding-bottom: 0; }
-        .product h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.05; }
+        .product h3 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.05; }
         .product .kind { font-size: 15px; color: var(--muted); margin-top: 10px; }
         .product p.desc { font-size: 1.15rem; line-height: 1.5; max-width: 40ch; }
         .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 26px; }
@@ -129,11 +197,11 @@
         </section>
 
         <section id="products" class="row">
-            <p class="label">Products</p>
+            <h2 class="label">Products</h2>
             <div>
                 <article class="product">
                     <div>
-                        <h2>Resida</h2>
+                        <h3>Resida</h3>
                         <p class="kind">Property platform</p>
                     </div>
                     <div>
@@ -147,7 +215,7 @@
 
                 <article class="product">
                     <div>
-                        <h2>GM1000</h2>
+                        <h3>GM1000</h3>
                         <p class="kind">Gas and tank monitoring</p>
                     </div>
                     <div>
@@ -163,7 +231,7 @@
         </section>
 
         <section id="company" class="row">
-            <p class="label">Company</p>
+            <h2 class="label">Company</h2>
             <div class="about">
                 <p>Burdva Limited is a registered Nigerian technology company. We design and build software and connected hardware for the things people depend on every day: homes, rent and energy.</p>
                 <dl class="facts">
@@ -176,7 +244,7 @@
         </section>
 
         <section id="contact" class="row contact">
-            <p class="label">Contact</p>
+            <h2 class="label">Contact</h2>
             <div>
                 <a class="display" href="mailto:technology@burdva.com">technology@burdva.com</a>
                 <p>Or message us on WhatsApp: <a href="https://wa.me/2348074566227" target="_blank" rel="noopener">+234 807 4566 227</a></p>
